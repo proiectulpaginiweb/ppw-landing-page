@@ -140,7 +140,7 @@ Urmărește și vizitele utile sau solicitările primite. O accesare de crawler 
 
 ## Ce am aplicat în Proiectul Pagini Web
 
-În PPW am păstrat paginile HTML ca surse canonice, am explicat vizibil serviciile și am separat identitatea companiei de [profilul persoanei din echipă](https://www.proiectulpaginiweb.ro/echipa/). Articolele au rezumate pentru cititori, autori, date și surse, iar copiile Markdown sunt generate din conținutul vizibil.
+În PPW am păstrat paginile HTML ca surse canonice, am explicat vizibil serviciile și am separat identitatea companiei de profilul persoanei din echipă. Articolele au rezumate pentru cititori, autori, date și surse, iar copiile Markdown sunt generate din conținutul vizibil.
 
 Am introdus verificări automate pentru consistența metadatelor, a sitemap-ului, a linkurilor și a exporturilor. Un rezumat pierdut sau un link relativ greșit poate face ca o copie destinată procesării să transmită mai puțin decât pagina originală. Aceste verificări reduc erori concrete, fără să simuleze decizia unui motor de a cita o sursă.
 

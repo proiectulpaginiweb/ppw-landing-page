@@ -4,9 +4,11 @@ import json
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import tempfile
 import unittest
+import zlib
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -26,7 +28,7 @@ class AssetBuildTests(unittest.TestCase):
         return json.loads((self.root/'assets/asset-manifest.json').read_text())['assets']
 
     def pages(self):
-        return [self.root/'index.html', self.root/'404.html', self.root/'echipa/index.html',
+        return [self.root/'index.html', self.root/'404.html',
                 self.root/'blog/index.html', *sorted((self.root/'blog').glob('*/index.html'))]
 
     def snapshot(self):
@@ -77,21 +79,24 @@ class AssetBuildTests(unittest.TestCase):
         before = self.build()
         chart = self.root/'blog/java-ruby-javascript-costuri-tokeni-mvp/tokeni-cod.svg'
         chart.write_text(chart.read_text().replace('</svg>', '<!-- new chart version --></svg>'))
-        portrait = self.root/'assets/sarbull.jpg'
-        data = portrait.read_bytes()
-        self.assertEqual(data[:2], b'\xff\xd8')
-        # A legal JPEG comment changes the bytes while retaining the image data.
-        portrait.write_bytes(data[:2]+b'\xff\xfe\x00\x07cache'+data[2:])
+        logo = self.root/'assets/proiectul-pagini-web-logo-2013.png'
+        data = logo.read_bytes()
+        self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n')
+        # A legal PNG text chunk after IHDR changes the bytes while retaining the image data.
+        chunk = b'tEXt' + b'Comment\x00cache'
+        text = struct.pack('>I', len(chunk) - 4) + chunk + struct.pack('>I', zlib.crc32(chunk))
+        logo.write_bytes(data[:33] + text + data[33:])
         after = self.build()
-        for logical in ('blog/java-ruby-javascript-costuri-tokeni-mvp/tokeni-cod.svg', 'assets/sarbull.jpg'):
+        for logical in ('blog/java-ruby-javascript-costuri-tokeni-mvp/tokeni-cod.svg',
+                        'assets/proiectul-pagini-web-logo-2013.png'):
             self.assertNotEqual(before[logical], after[logical])
             self.assertTrue((self.root/before[logical]).is_file())
         self.assertIn(after['blog/java-ruby-javascript-costuri-tokeni-mvp/tokeni-cod.svg'],
                       (self.root/'llms-full.txt').read_text())
         article = (chart.parent/'index.html').read_text()
         self.assertIn(after['blog/java-ruby-javascript-costuri-tokeni-mvp/tokeni-cod.svg'], article)
-        self.assertIn(after['assets/sarbull.jpg'], (self.root/'echipa/index.html').read_text())
-        self.assertNotIn(before['assets/sarbull.jpg'], (self.root/'echipa/index.html').read_text())
+        self.assertIn(after['assets/proiectul-pagini-web-logo-2013.png'], (self.root/'index.html').read_text())
+        self.assertNotIn(before['assets/proiectul-pagini-web-logo-2013.png'], (self.root/'index.html').read_text())
         self.assertIn(after['blog/java-ruby-javascript-costuri-tokeni-mvp/tokeni-cod.svg'],
                       (chart.parent/'index.md').read_text())
 

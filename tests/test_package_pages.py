@@ -42,7 +42,7 @@ class PackagePagesTests(unittest.TestCase):
             'assets/fonts/dm-sans-OFL.txt': b'license',
             fingerprint_path('analytics.js', b'old'): b'old',
             'blog/article/index.html': b'article', 'blog/article/index.md': b'# Article',
-            'blog/article/chart.svg': b'<svg/>', 'echipa/index.html': b'team',
+            'blog/article/chart.svg': b'<svg/>',
         }
         excluded = {
             'README.md': b'private notes', 'styles.css': b'authored CSS',
@@ -82,6 +82,17 @@ class PackagePagesTests(unittest.TestCase):
                          b'new analytics bytes')
         self.assertEqual((self.output/fingerprint_path('assets/old-logo.png', image)).read_bytes(), image)
         self.assertEqual((self.output/fingerprint_path('assets/new-logo.png', image)).read_bytes(), image)
+
+    def test_history_does_not_republish_retired_assets(self):
+        self.git('init', '-b', 'main')
+        self.write('analytics.js', b'public')
+        self.write('assets/sarbull.jpg', b'retired portrait')
+        self.commit('Assets with portrait')
+        (self.root/'assets/sarbull.jpg').unlink()
+        self.commit('Retire portrait')
+        package(self.root, self.output, history=True)
+        self.assertTrue((self.output/fingerprint_path('analytics.js', b'public')).is_file())
+        self.assertFalse((self.output/fingerprint_path('assets/sarbull.jpg', b'retired portrait')).exists())
 
     def test_history_excludes_unmerged_branch_assets(self):
         self.git('init', '-b', 'main')

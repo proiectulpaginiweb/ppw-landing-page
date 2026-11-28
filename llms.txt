@@ -17,11 +17,6 @@ Proiectul Pagini Web (PPW) dezvoltă agenți IA, automatizări de procese și ap
 - [Procese care lucrează împreună.](https://www.proiectulpaginiweb.ro/#automatizari): Conectează instrumentele, oamenii și deciziile din afacerea ta. Fă activitățile repetitive mai ușor de realizat și de îmbunătățit.
 - [Experiențe cu IA integrată.](https://www.proiectulpaginiweb.ro/#aplicatii-web): Adu IA acolo unde clienții și echipa interacționează deja cu afacerea ta, prin site-uri și produse digitale gândite în jurul nevoilor lor.
 
-## Echipa
-
-- [Echipa — Sîrbu Nicolae-Cezar | Proiectul Pagini Web](https://www.proiectulpaginiweb.ro/echipa/): Cunoaște echipa PPW: Sîrbu Nicolae-Cezar, inginer software cu peste 15 ani în IT. Parcursul profesional, proiectele open source și experiența tehnică.
-- [Echipa în Markdown](https://www.proiectulpaginiweb.ro/echipa/index.md): parcursul profesional și sursele LinkedIn/GitHub.
-
 ## Articole
 
 - [Blog: agenți IA și dezvoltare software | PPW](https://www.proiectulpaginiweb.ro/blog/): Explicații și exemple despre agenți IA, modele pentru afaceri, dezvoltare cu AI și arhitectură software, de la Proiectul Pagini Web.

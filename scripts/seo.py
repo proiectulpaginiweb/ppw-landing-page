@@ -63,7 +63,7 @@ def update_metadata(root, site, name, Document):
                            (n.attrs.get('name') == key or n.attrs.get('property') == key)), None)
         return node.attrs.get('content', default) if node else default
 
-    paths = [root/'index.html', root/'blog/index.html', root/'echipa/index.html',
+    paths = [root/'index.html', root/'blog/index.html',
              *sorted((root/'blog').glob('*/index.html'))]
     catalog = []
     for path in paths:
@@ -71,7 +71,7 @@ def update_metadata(root, site, name, Document):
         doc = Document(source).root
         relative = path.parent.relative_to(root).as_posix()
         url = site if relative == '.' else urljoin(site, relative + '/')
-        kind = 'home' if relative == '.' else 'blog' if relative == 'blog' else 'profile' if relative == 'echipa' else 'article'
+        kind = 'home' if relative == '.' else 'blog' if relative == 'blog' else 'article'
         catalog.append({'path': path, 'source': source, 'doc': doc, 'url': url, 'kind': kind,
                         'title': doc.first(lambda n: n.tag == 'title').text(),
                         'description': meta(doc, 'description'),
@@ -124,23 +124,6 @@ def update_metadata(root, site, name, Document):
             graph.append({'@type': 'ItemList', '@id': url+'#articole', 'name': 'Articole PPW',
                           'numberOfItems': len(items), 'itemListElement': items})
 
-        elif kind == 'profile':
-            people = []
-            for script in doc.all(lambda n: n.tag == 'script' and n.attrs.get('type') == 'application/ld+json'):
-                schema = json.loads(''.join(c for c in script.children if isinstance(c, str)))
-                nodes = schema.get('@graph', [schema])
-                people.extend(n for n in nodes if n.get('@type') == 'Person')
-            if len(people) != 1:
-                raise ValueError('The team profile must define exactly one factual Person entity.')
-            person = people[0]
-            webpage['@type'] = 'ProfilePage'
-            webpage['mainEntity'] = {'@id': person['@id']}
-            person['affiliation'] = {'@type': 'Organization', '@id': organization['@id'], 'name': name, 'url': site}
-            person['mainEntityOfPage'] = {'@id': webpage['@id']}
-            graph.append(person)
-            image = person['image']
-            image_alt = person['name']
-
         else:
             post = main.first(lambda n: n.tag == 'article' and has_class(n, 'post'))
             post_header = post.first(lambda n: n.tag == 'header' and has_class(n, 'post-header'))
@@ -180,7 +163,7 @@ def update_metadata(root, site, name, Document):
             dates = [('article:published_time', published), ('article:modified_time', modified)]
 
         breadcrumb = next(main.all(lambda n: n.tag == 'nav' and
-                                  (has_class(n, 'post-breadcrumb') or has_class(n, 'team-breadcrumb'))), None)
+                                  has_class(n, 'post-breadcrumb')), None)
         if breadcrumb:
             items = []
             for node in breadcrumb.children:
@@ -244,8 +227,8 @@ def update_metadata(root, site, name, Document):
                 if rel in {'canonical', 'describedby', 'sitemap'} or (rel == 'alternate' and tag.attrs.get('type') == 'text/markdown'):
                     return ''
                 asset = urlsplit(tag.attrs.get('href', ''))
-                managed_styles = {'styles.css', 'home.css', 'blog.css', 'echipa.css', 'fonts.css',
-                                  'styles.min.css', 'home.min.css', 'blog.min.css', 'echipa.min.css'}
+                managed_styles = {'styles.css', 'home.css', 'blog.css', 'fonts.css',
+                                  'styles.min.css', 'home.min.css', 'blog.min.css'}
                 if rel == 'stylesheet' and not asset.netloc and asset.path.rsplit('/', 1)[-1] in managed_styles:
                     return ''
             return match[0]
@@ -264,7 +247,7 @@ def update_metadata(root, site, name, Document):
             href = relative_root+assets.assets['assets/fonts/'+filename]
             preloads.append(f'<link rel="preload" href="{href}" as="font" type="font/woff2" crossorigin />')
         fonts = '\n'.join(['<!-- fonts:start -->', *preloads, '<!-- fonts:end -->'])
-        page_style = 'home' if kind == 'home' else 'echipa' if kind == 'profile' else 'blog'
+        page_style = 'home' if kind == 'home' else 'blog'
         styles = '\n'.join(['<!-- styles:start -->', '<style id="site-styles">',
                             page_styles(root, page_style, relative_root),
                             '</style>', '<!-- styles:end -->'])

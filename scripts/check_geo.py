@@ -171,7 +171,6 @@ class Audit:
         self.require(len(service_urls) == len(set(service_urls)), home,
                      'each Service needs its own stable anchor URL')
 
-        profile_sources = set()
         for path in paths:
             for entity in self.entities(path):
                 same_as = entity.get('sameAs', [])
@@ -182,13 +181,9 @@ class Audit:
                 if 'Organization' in types(entity):
                     self.require(not same_as.intersection(PERSON_SOURCES), path,
                                  'personal LinkedIn/GitHub profiles must not identify the Organization')
-                if 'Person' in types(entity) and entity.get('name') == 'Sîrbu Nicolae-Cezar':
-                    profile_sources.update(same_as)
-        self.require(PERSON_SOURCES.issubset(profile_sources), self.root/'echipa/index.html',
-                     'Person must retain both verified personal source profiles')
 
     def run(self):
-        paths = [self.root/'index.html', self.root/'blog/index.html', self.root/'echipa/index.html',
+        paths = [self.root/'index.html', self.root/'blog/index.html',
                  *sorted((self.root/'blog').glob('*/index.html'))]
         aggregate = self.markdown(self.root/'llms-full.txt')
         directory = self.markdown(self.root/'llms.txt')

@@ -75,7 +75,7 @@ lines = ['# '+NAME, '', '> '+description, '', 'Site oficial: '+SITE, '', 'Limba:
 
 # Ordinary pages keep their own metadata and do not use blog publication fields.
 pages = []
-for page_path in (ROOT/'echipa/index.html', ROOT/'blog/index.html'):
+for page_path in (ROOT/'blog/index.html',):
     if not page_path.exists():
         continue
     page = Document(page_path.read_text(encoding='utf-8')).root
@@ -120,7 +120,6 @@ for article_path in sorted((ROOT/'blog').glob('*/index.html')):
 def directory_link(label, url, description):
     return f'- [{label}]({url}): {description}'
 
-team = next(page for page in pages if page['url'] == SITE+'echipa/')
 blog = next(page for page in pages if page['url'] == SITE+'blog/')
 definition = main.first(lambda n: n.attrs.get('id') == 'despre-ppw')
 service_links = []
@@ -138,8 +137,6 @@ llms_lines = [
     directory_link('Pagina principală', SITE, 'prezentarea oficială în limba română.'),
     directory_link('Prezentare în Markdown', SITE+'index.md', 'copie a conținutului vizibil, cu surse și legături absolute.'), '',
     '## Servicii', '', *service_links, '',
-    '## Echipa', '', directory_link(team['title'], team['url'], team['description']),
-    directory_link('Echipa în Markdown', team['url']+'index.md', 'parcursul profesional și sursele LinkedIn/GitHub.'), '',
     '## Articole', '', directory_link(blog['title'], blog['url'], blog['description']),
     directory_link('Blog în Markdown', blog['url']+'index.md', 'lista articolelor publicate.'),
     *article_links, '', '## Colaborare și contact', '',

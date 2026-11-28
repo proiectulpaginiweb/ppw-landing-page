@@ -16,17 +16,21 @@ ROOT = Path(__file__).resolve().parent.parent
 ROOT_FILES = (
     'index.html', '404.html', 'index.md', 'robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt',
     'script.js', 'blog.js', 'analytics.js', 'CNAME', '.nojekyll',
-    'styles.min.css', 'home.min.css', 'blog.min.css', 'echipa.min.css',
+    'styles.min.css', 'home.min.css', 'blog.min.css',
 )
-PAGE_DIRECTORIES = ('blog', 'echipa')
+PAGE_DIRECTORIES = ('blog',)
 BUILD_MARKER = '.ppw-pages-build'
 IGNORED_PARTS = {'.git', '.github', 'node_modules', '__pycache__'}
+# Assets withdrawn from the site on purpose; history retention must not republish them.
+RETIRED_SOURCES = frozenset({'assets/sarbull.jpg'})
 
 
 def historical_source(name):
     """Only public runtime asset sources, never generated files or other branches."""
     path = PurePosixPath(name)
     if path.is_absolute() or '..' in path.parts or IGNORED_PARTS.intersection(path.parts):
+        return False
+    if name in RETIRED_SOURCES:
         return False
     if name in {'script.js', 'blog.js', 'analytics.js'}:
         return True
@@ -138,7 +142,7 @@ def public_files(root):
 def package(root, output, history=False):
     root, output = Path(root).resolve(), Path(output).resolve()
     if output == root or root.is_relative_to(output) or any(
-            output.is_relative_to(root/directory) for directory in ('assets', 'blog', 'echipa', 'scripts', '.git')):
+            output.is_relative_to(root/directory) for directory in ('assets', 'blog', 'scripts', '.git')):
         raise ValueError('Pages output must be a separate build directory.')
     if not (root/'index.html').is_file() or not (root/MANIFEST).is_file():
         raise ValueError('Build the site first with npm run build before packaging Pages.')

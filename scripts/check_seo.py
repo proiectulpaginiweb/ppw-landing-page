@@ -297,7 +297,7 @@ class Audit:
             elif property_name == 'og:site_name':
                 self.require(value == NAME, path, 'og:site_name differs from site identity')
         styles = [node for node in nodes if node.tag == 'style' and node.attrs.get('id') == 'site-styles']
-        page_style = 'home' if path == ROOT/'index.html' else 'echipa' if path == ROOT/'echipa/index.html' else 'blog'
+        page_style = 'home' if path == ROOT/'index.html' else 'blog'
         relative_root = '../' * len(path.parent.relative_to(ROOT).parts)
         self.require(len(styles) == 1, path, 'one generated inline stylesheet is required')
         if styles:
@@ -348,17 +348,6 @@ class Audit:
             self.breadcrumbs(path, nodes, entities, canonical)
         if path.parent.parent == ROOT / 'blog':
             self.article(path, nodes, entities, ids, canonical)
-        if path == ROOT / 'echipa/index.html':
-            profiles = [entity for entity in entities if 'ProfilePage' in types(entity)]
-            profile = self.one(profiles, path, 'ProfilePage')
-            person = profile.get('mainEntity', {}) if profile else {}
-            if isinstance(person, dict):
-                person = ids.get(person.get('@id'), person)
-            if self.require(isinstance(person, dict) and 'Person' in types(person), path,
-                            'ProfilePage mainEntity must identify a Person'):
-                self.require(person.get('name') == 'Sîrbu Nicolae-Cezar', path, 'profile Person name differs from visible identity')
-                self.require({'https://www.linkedin.com/in/sarbull/', 'https://github.com/sarbull'}
-                             .issubset(set(person.get('sameAs', []))), path, 'profile must retain its verified sameAs sources')
 
     def sitemap(self, paths):
         path = ROOT / 'sitemap.xml'
@@ -445,7 +434,7 @@ class Audit:
                              'generated assets must retain the bytes identified by their filenames')
 
     def run(self):
-        paths = [ROOT / 'index.html', ROOT / 'blog/index.html', ROOT / 'echipa/index.html',
+        paths = [ROOT / 'index.html', ROOT / 'blog/index.html',
                  *sorted((ROOT / 'blog').glob('*/index.html'))]
         for path in paths:
             self.page(path)

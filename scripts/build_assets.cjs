@@ -9,7 +9,6 @@ const bundles = {
   'styles.min.css': ['fonts.css', 'styles.css'],
   'home.min.css': ['home.css'],
   'blog.min.css': ['blog.css'],
-  'echipa.min.css': ['echipa.css'],
   '404.min.css': ['404.css'],
 };
 for (const [output, sources] of Object.entries(bundles)) {

@@ -185,7 +185,7 @@ Descoperirea unei adrese, indexarea conținutului și poziționarea în rezultat
 ## 5. Publicare și verificare
 
 1. Rulează `npm ci` la prima instalare, apoi `npm run build` și rezolvă eventualele erori.
-2. Publică toate paginile HTML, stilurile, scripturile, imaginile și fișierele generate împreună. Include `/echipa/` și sitemap-ul actualizat. Lista fișierelor de publicat este în `README.md`.
+2. Publică toate paginile HTML, stilurile, scripturile, imaginile și fișierele generate împreună. Include sitemap-ul actualizat. Lista fișierelor de publicat este în `README.md`.
 3. Verifică pe domeniul public că fiecare adresă canonică răspunde cu 200, că redirecturile funcționează și că nu există `noindex` pe paginile dorite în Google.
 4. Verifică în Search Console procesarea [sitemap-ului PPW](https://www.proiectulpaginiweb.ro/sitemap.xml). Trimite-l dacă nu este deja înregistrat.
 5. Folosește URL Inspection pentru pagina principală, Echipa și un articol: acces, test live, indexare permisă și canonical ales de Google. Solicită indexarea paginilor noi sau actualizate atunci când este cazul.
