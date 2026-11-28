@@ -150,7 +150,7 @@ Regula **PPW SEO - canonical Markdown** adaugă un antet HTTP către pagina HTML
 Link: <https://www.proiectulpaginiweb.ro/blog/diferenta-dintre-chat-ia-si-agent-ia/>; rel="canonical"
 ```
 
-Regula acoperă lista explicită a copiilor `index.md` configurate la audit: inițial șapte, acum șase, după ce `/echipa/index.md` a fost scos odată cu pagina Echipa, pe 29 noiembrie 2026. Exemplul de mai sus folosește adresa canonică românească actuală; înaintea publicării migrării, actualizează în Cloudflare cele patru căi de articol redenumite, conform tabelului din `README.md`. Când apare o pagină nouă, lista Cloudflare trebuie extinsă; build-ul local nu modifică automat CDN-ul. Serverul local derivă antetul din fișierul HTML corespunzător.
+Regula acoperă o listă explicită de 13 copii `index.md`: pagina principală, indexul blogului, toate cele opt articole cu adresele românești și cele patru adrese vechi din tabelul de migrare din `README.md`. Pe 29 noiembrie 2026, `/echipa/index.md` a fost scos odată cu pagina Echipa, iar cele șapte căi românești lipsă au fost adăugate; toate au răspuns public cu antetul `Link` canonical corect. Când apare o pagină nouă, lista Cloudflare trebuie extinsă; build-ul local nu modifică automat CDN-ul. Serverul local derivă antetul din fișierul HTML corespunzător.
 
 Canonicalul indică versiunea preferată a conținutului duplicat; Google poate selecta o altă variantă. Copiile Markdown rămân accesibile crawlerelor pentru ca antetul să poată fi citit. Nu folosim `robots.txt` sau `noindex` în locul canonicalului pentru aceste copii. [Documentația Google despre canonicalizare](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
 
@@ -288,7 +288,7 @@ Search Console și Rich Results Test nu au fost folosite în această actualizar
 ### Pașii rămași
 
 1. Publică versiunea curentă prin `npm run build:pages` sau prin workflow-ul GitHub Pages.
-2. Extinde lista regulii Cloudflare **PPW SEO - canonical Markdown** cu cele șapte căi de articol fără antet:
+2. ~~Extinde lista regulii Cloudflare **PPW SEO - canonical Markdown** cu cele șapte căi de articol fără antet~~ — făcut pe 29 noiembrie 2026:
    - `/blog/diferenta-dintre-chat-ia-si-agent-ia/index.md`
    - `/blog/antrenarea-modelelor-ia-pentru-afaceri/index.md`
    - `/blog/java-ruby-javascript-costuri-tokeni-mvp/index.md`

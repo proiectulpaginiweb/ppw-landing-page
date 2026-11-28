@@ -160,7 +160,7 @@ La pagini noi, actualizează și lista explicită din regula Cloudflare pentru c
 
 Am pregătit articolul [Cum îți faci site-ul vizibil în ChatGPT și căutările AI](../blog/indexare-site-chatgpt-ia-geo/index.html), pornind de la acest raport și de la documentația oficială a furnizorilor. Ghidul explică accesul crawlerelor, indexarea, selecția surselor și citarea, fără să promită includerea într-un răspuns IA. Versiunea locală include acum cinci articole și opt pagini HTML canonice; sitemap-ul și exporturile se regenerează din conținutul vizibil prin `npm run build`.
 
-Înaintea publicării, actualizează lista explicită a regulii Cloudflare **PPW SEO - canonical Markdown** pentru cele patru adrese românești din tabelul de migrare din `README.md`, inclusiv **`/blog/indexare-site-chatgpt-ia-geo/index.md`**. Configurația documentată acoperă în continuare cele șapte căi originale; această intervenție în repository nu a modificat regula CDN. Verifică apoi antetul `Link: <https://www.proiectulpaginiweb.ro/blog/indexare-site-chatgpt-ia-geo/>; rel="canonical"` pe noua copie Markdown publică.
+Pe 29 noiembrie 2026, lista regulii Cloudflare **PPW SEO - canonical Markdown** a fost extinsă cu adresele românești ale articolelor, inclusiv **`/blog/indexare-site-chatgpt-ia-geo/index.md`**. Copia Markdown publică răspunde cu `Link: <https://www.proiectulpaginiweb.ro/blog/indexare-site-chatgpt-ia-geo/>; rel="canonical"`.
 
 ## 8. Actualizare: 25 noiembrie 2026
 
