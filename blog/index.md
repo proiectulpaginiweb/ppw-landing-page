@@ -8,6 +8,14 @@ Explicații și exemple despre agenți IA, modele pentru afaceri, dezvoltare cu 
 
 ## Articole
 
+30 noiembrie 2026· IA în practică
+
+### [Ce automatizezi mai întâi cu IA? Alege procesul, nu demo-ul.](https://www.proiectulpaginiweb.ro/blog/primul-proces-automatizat-cu-ia/)
+
+O grilă cu cinci criterii te ajută să compari procesele candidate, să vezi ce merită amânat și să pornești un pilot pe care îl poți măsura.
+
+[Citește articolul](https://www.proiectulpaginiweb.ro/blog/primul-proces-automatizat-cu-ia/)
+
 25 noiembrie 2026· Agenți IA
 
 ### [Ce este MCP? Cum conectezi agenții IA la datele firmei](https://www.proiectulpaginiweb.ro/blog/ce-este-mcp-model-context-protocol/)

@@ -27,3 +27,65 @@
 .blog-card-mark-wide span {
   font-size: clamp(90px, 14vw, 200px);
 }
+
+/* Simple scoring tables inside articles. */
+.post-table {
+  margin: 30px 0 34px;
+  overflow-x: auto;
+}
+
+.post-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #44483e;
+}
+
+.post-table caption {
+  caption-side: bottom;
+  text-align: left;
+  padding-top: 10px;
+  font-size: 14px;
+  color: #62655a;
+}
+
+.post-table th,
+.post-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  vertical-align: top;
+}
+
+.post-table th:first-child,
+.post-table td:first-child {
+  text-align: left;
+}
+
+.post-table thead th {
+  border-bottom: 1px solid var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.post-table tbody tr:first-child {
+  background: #edf1e3;
+}
+
+/* Keep wide tables scrolling inside the article column on small screens. */
+.post-body {
+  min-width: 0;
+}
+
+@media (max-width: 550px) {
+  .post-table table {
+    font-size: 13px;
+  }
+
+  .post-table th,
+  .post-table td {
+    padding: 10px 6px;
+  }
+}

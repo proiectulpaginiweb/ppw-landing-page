@@ -106,6 +106,8 @@ Dacă te gândești la un agent pentru afacerea ta, începe cu o sarcină repeti
 
 - [Ce este MCP? Cum conectezi agenții IA la datele firmei](https://www.proiectulpaginiweb.ro/blog/ce-este-mcp-model-context-protocol/)
 
+- [Ce automatizezi mai întâi cu IA? Alege procesul, nu demo-ul.](https://www.proiectulpaginiweb.ro/blog/primul-proces-automatizat-cu-ia/)
+
 [Proiectul Pagini Web](https://www.proiectulpaginiweb.ro/)
 
 [← Înapoi la blog](https://www.proiectulpaginiweb.ro/blog/)

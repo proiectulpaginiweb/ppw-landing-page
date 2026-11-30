@@ -35,6 +35,8 @@ Proiectul Pagini Web (PPW) dezvoltă agenți IA, automatizări de procese și ap
 - [Articol în Markdown](https://www.proiectulpaginiweb.ro/blog/internetul-agentic-este-aici/index.md): Internetul agentic este aici. De la informație la acțiune.
 - [Java, Ruby sau JavaScript? Cât costă în tokeni să construiești un MVP](https://www.proiectulpaginiweb.ro/blog/java-ruby-javascript-costuri-tokeni-mvp/): Compară Java/Spring, Ruby/Rails și JavaScript/React pentru un MVP dezvoltat cu AI: consum de tokeni, context, testare și experiența echipei.
 - [Articol în Markdown](https://www.proiectulpaginiweb.ro/blog/java-ruby-javascript-costuri-tokeni-mvp/index.md): Java, Ruby sau JavaScript? Cât costă în tokeni să construiești un MVP
+- [Ce automatizezi mai întâi cu IA? Alege procesul, nu demo-ul.](https://www.proiectulpaginiweb.ro/blog/primul-proces-automatizat-cu-ia/): Cum alegi primul proces de automatizat cu IA în firma ta: o grilă cu cinci criterii, ce merită amânat și un exemplu de la idee la proiect-pilot.
+- [Articol în Markdown](https://www.proiectulpaginiweb.ro/blog/primul-proces-automatizat-cu-ia/index.md): Ce automatizezi mai întâi cu IA? Alege procesul, nu demo-ul.
 - [Rust lângă Java: module mici, rapide și sigure în aplicații mari](https://www.proiectulpaginiweb.ro/blog/rust-java-module-rapide-sigure/): Când merită Rust pentru module mici într-o aplicație Java: performanță, siguranța memoriei, integrare și sensul revenirii spre low level.
 - [Articol în Markdown](https://www.proiectulpaginiweb.ro/blog/rust-java-module-rapide-sigure/index.md): Rust lângă Java: module mici, rapide și sigure în aplicații mari
 
