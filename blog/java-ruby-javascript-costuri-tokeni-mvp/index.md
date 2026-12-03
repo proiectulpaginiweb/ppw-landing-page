@@ -102,6 +102,8 @@ La primul MVP contează și cât de repede poate echipa să schimbe ceva după c
 
 - [Modele IA specializate pentru afaceri](https://www.proiectulpaginiweb.ro/blog/antrenarea-modelelor-ia-pentru-afaceri/)
 
+- [Ai făcut o aplicație cu IA? N-ai descoperit gaura în șvaițer.](https://www.proiectulpaginiweb.ro/blog/aplicatie-in-productie-vs-de-la-zero/)
+
 [Proiectul Pagini Web](https://www.proiectulpaginiweb.ro/)
 
 [← Înapoi la blog](https://www.proiectulpaginiweb.ro/blog/)

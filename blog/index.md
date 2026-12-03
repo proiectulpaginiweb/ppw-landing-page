@@ -8,6 +8,14 @@ Explicații și exemple despre agenți IA, modele pentru afaceri, dezvoltare cu 
 
 ## Articole
 
+3 decembrie 2026· Dezvoltare cu IA
+
+### [Ai făcut o aplicație cu IA? N-ai descoperit gaura în șvaițer.](https://www.proiectulpaginiweb.ro/blog/aplicatie-in-productie-vs-de-la-zero/)
+
+Prima versiune se face într-un weekend. Un exemplu simplu arată de ce e mult mai greu să schimbi o aplicație pe care clienții o folosesc deja.
+
+[Citește articolul](https://www.proiectulpaginiweb.ro/blog/aplicatie-in-productie-vs-de-la-zero/)
+
 30 noiembrie 2026· IA în practică
 
 ### [Ce automatizezi mai întâi cu IA? Alege procesul, nu demo-ul.](https://www.proiectulpaginiweb.ro/blog/primul-proces-automatizat-cu-ia/)
