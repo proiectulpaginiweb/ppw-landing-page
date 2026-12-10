@@ -152,6 +152,8 @@ IA a ieftinit prima versiune. Versiunea a suta, cea care se schimbă în timp ce
 
 - [Rust lângă Java: module mici, rapide și sigure în aplicații mari](https://www.proiectulpaginiweb.ro/blog/rust-java-module-rapide-sigure/)
 
+- [Toată lumea face aplicații cu IA. Oamenii tot iPhone cumpără.](https://www.proiectulpaginiweb.ro/blog/aplicatii-ia-lectia-iphone/)
+
 [Proiectul Pagini Web](https://www.proiectulpaginiweb.ro/)
 
 [← Înapoi la blog](https://www.proiectulpaginiweb.ro/blog/)

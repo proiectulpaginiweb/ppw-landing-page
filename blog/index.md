@@ -8,6 +8,14 @@ Explicații și exemple despre agenți IA, modele pentru afaceri, dezvoltare cu 
 
 ## Articole
 
+10 decembrie 2026· Perspective digitale
+
+### [Toată lumea face aplicații cu IA. Oamenii tot iPhone cumpără.](https://www.proiectulpaginiweb.ro/blog/aplicatii-ia-lectia-iphone/)
+
+Aplicațiile noi s-au dublat, descărcările aproape deloc. Piața telefoanelor arată ce urmează: când oferta explodează, oamenii aleg pe cine cunosc.
+
+[Citește articolul](https://www.proiectulpaginiweb.ro/blog/aplicatii-ia-lectia-iphone/)
+
 3 decembrie 2026· Dezvoltare cu IA
 
 ### [Ai făcut o aplicație cu IA? N-ai descoperit gaura în șvaițer.](https://www.proiectulpaginiweb.ro/blog/aplicatie-in-productie-vs-de-la-zero/)
