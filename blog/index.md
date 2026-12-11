@@ -8,6 +8,14 @@ Explicații și exemple despre agenți IA, modele pentru afaceri, dezvoltare cu 
 
 ## Articole
 
+11 decembrie 2026· Design web
+
+### [Infinite scroll sau pagini numerotate? Depinde dacă știi ce cauți.](https://www.proiectulpaginiweb.ro/blog/infinite-scroll-sau-paginare/)
+
+Derularea infinită e comodă când doar te uiți. Când îți cauți pozele de la finalul unei sesiuni foto, paginile numerotate te duc direct acolo.
+
+[Citește articolul](https://www.proiectulpaginiweb.ro/blog/infinite-scroll-sau-paginare/)
+
 10 decembrie 2026· Perspective digitale
 
 ### [Toată lumea face aplicații cu IA. Oamenii tot iPhone cumpără.](https://www.proiectulpaginiweb.ro/blog/aplicatii-ia-lectia-iphone/)

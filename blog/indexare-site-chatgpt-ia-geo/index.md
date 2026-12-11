@@ -168,6 +168,8 @@ Acesta este exemplul nostru de implementare, nu o dovadă de creștere a citări
 
 - [Chat AI și agent AI: care este diferența?](https://www.proiectulpaginiweb.ro/blog/diferenta-dintre-chat-ia-si-agent-ia/)
 
+- [Infinite scroll sau pagini numerotate? Depinde dacă știi ce cauți.](https://www.proiectulpaginiweb.ro/blog/infinite-scroll-sau-paginare/)
+
 [Proiectul Pagini Web](https://www.proiectulpaginiweb.ro/)
 
 [← Înapoi la blog](https://www.proiectulpaginiweb.ro/blog/)
